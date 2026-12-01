@@ -15,6 +15,11 @@ on:
         default: "5.2b4"
         required: true
         type: string
+      draft_release:
+        description: "Create the release as a draft"
+        default: false
+        required: false
+        type: boolean
       bundle_id:
         description: "Modify the bundle ID"
         default: "com.google.ios.youtube"
@@ -206,6 +211,7 @@ jobs:
         with:
           tag_name: v${{ steps.prepare_yt.outputs.version_tag }}
           name: v${{ steps.prepare_yt.outputs.version_tag }} - YTBetterPlus
+          draft: ${{ inputs.draft_release }}
           files: output/*.ipa
           body: |
             ## Version Details
