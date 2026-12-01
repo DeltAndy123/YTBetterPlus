@@ -49,7 +49,7 @@ jobs:
 
     steps:
       - name: Checkout Main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: main
           ref: ${{ github.ref }}
@@ -62,7 +62,7 @@ jobs:
           pipx install --force https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip
 
       - name: Download Theos
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: theos/theos
           ref: master
@@ -81,13 +81,13 @@ jobs:
           THEOS: ${{ github.workspace }}/theos
 
       - name: Checkout YouTubeHeader
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: PoomSmart/YouTubeHeader
           path: ${{ github.workspace }}/theos/include/YouTubeHeader
 
       - name: Checkout PSHeader
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: PoomSmart/PSHeader
           path: ${{ github.workspace }}/theos/include/PSHeader
@@ -100,13 +100,12 @@ jobs:
 
       - name: iOS SDK Caching
         id: SDK
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         env:
           cache-name: iOS-${{ inputs.sdk_version }}-14.5-16.2-SDK
         with:
           path: theos/sdks/
           key: ${{ env.cache-name }}
-          restore-keys: ${{ env.cache-name }}
 
       - name: Download iOS SDKs
         if: steps.SDK.outputs.cache-hit != 'true'
@@ -204,15 +203,15 @@ jobs:
 
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: YTBetterPlus_${{ steps.prepare_yt.outputs.version_tag }}
           path: ${{ github.workspace }}/output/YTBetterPlus_${{ steps.prepare_yt.outputs.version_tag }}.ipa
+          archive: false
           if-no-files-found: error
 
       - name: Create Release
         id: create_release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
